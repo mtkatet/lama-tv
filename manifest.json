@@ -1,7 +1,7 @@
 {
   "name": "lama-tv",
-  "version": "1.0.0",
-  "description": "Lama TV — Türkçe film/dizi scraper paketi (self-contained)",
+  "version": "1.1.0",
+  "description": "Lama TV â€” TÃ¼rkÃ§e film/dizi scraper paketi (self-contained)",
   "resources": [
     "stream",
     "subtitles"
@@ -23,6 +23,58 @@
         "tv"
       ],
       "filename": "providers/roger.js",
+      "enabled": true
+    },
+    {
+      "id": "newgate",
+      "name": "Newgate",
+      "description": "Film • Dizi (MKV/MP4)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/newgate.js",
+      "enabled": true
+    },
+    {
+      "id": "urouge",
+      "name": "Urouge",
+      "description": "Film • Dizi (HLS)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/urouge.js",
+      "enabled": true
+    },
+    {
+      "id": "hancock",
+      "name": "Hancock",
+      "description": "Film • Dizi (HLS + altyazı)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hancock.js",
+      "enabled": true
+    },
+    {
+      "id": "marco",
+      "name": "Marco",
+      "description": "Film • Dizi (HLS + altyazı)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/marco.js",
       "enabled": true
     }
   ]
