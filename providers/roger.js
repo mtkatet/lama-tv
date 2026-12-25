@@ -29,7 +29,16 @@
 // =====================================================================
 
 "use strict";
-const crypto = require("crypto");
+// Crypto erişimi iki yollu:
+//  - Nuvio/QuickJS ortamında global `CryptoJS` (veya require("crypto-js")) var
+//  - Node test ortamında built-in `crypto` modülü kullanılır
+const CryptoJSLib =
+  (typeof CryptoJS !== "undefined" && CryptoJS) ||
+  (typeof globalThis !== "undefined" && globalThis.CryptoJS) ||
+  (() => { try { return typeof require === "function" ? require("crypto-js") : null; } catch { return null; } })();
+const nodeCrypto = (() => {
+  try { return typeof require === "function" ? require("crypto") : null; } catch { return null; }
+})();
 
 // =====================================================================
 // [1] GENEL YARDIMCILAR
@@ -190,14 +199,26 @@ function htmlUnescape(s) {
 function b64decode(s) {
   if (!s) return "";
   const clean = String(s).trim().replace(/-/g, "+").replace(/_/g, "/");
-  try { return Buffer.from(clean, "base64").toString("utf8"); } catch { return ""; }
+  try {
+    if (typeof Buffer !== "undefined") return Buffer.from(clean, "base64").toString("utf8");
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return typeof TextDecoder !== "undefined"
+      ? new TextDecoder().decode(bytes)
+      : decodeURIComponent(escape(bin));
+  } catch { return ""; }
 }
 
 // SHA-256 -> 8 adet 32-bit word dizisi (NP_GATE PoW hesabı için)
 function sha256Words(str) {
-  const d = crypto.createHash("sha256").update(Buffer.from(str, "latin1")).digest();
+  if (CryptoJSLib) return CryptoJSLib.SHA256(str).words.slice(0, 8);
+  const bytes = typeof Buffer !== "undefined" ? Buffer.from(str, "latin1") : str;
+  const d = nodeCrypto.createHash("sha256").update(bytes).digest();
   const w = [];
-  for (let i = 0; i < 8; i++) w.push(d.readUInt32BE(i * 4) | 0);
+  for (let i = 0; i < 8; i++) {
+    w.push(((d[i * 4] << 24) | (d[i * 4 + 1] << 16) | (d[i * 4 + 2] << 8) | d[i * 4 + 3]) | 0);
+  }
   return w;
 }
 
@@ -497,17 +518,31 @@ function isVirtualId(tmdbId) {
 // =====================================================================
 
 const SEARCH_AES_KEY = "9bYMCNQiWsXIYFWYAu7EkdsSbmGBTyUI";
-const SEARCH_AES_IV = Buffer.alloc(16, 0);
+const SEARCH_AES_IV = typeof Buffer !== "undefined" ? Buffer.alloc(16, 0) : new Uint8Array(16);
 
 // a) Sabit anahtarlı AES-CBC (searchContent yanıtı)
 function decryptSearchPayload(b64) {
   if (!b64) return "";
   const clean = b64.replace(/[^A-Za-z0-9+/]/g, "");
   if (!clean) return "";
-  const key = Buffer.from(SEARCH_AES_KEY, "utf8");
   const tryDec = (dataB64) => {
     try {
-      const dec = crypto.createDecipheriv("aes-256-cbc", key, SEARCH_AES_IV);
+      if (CryptoJSLib) {
+        const res = CryptoJSLib.AES.decrypt(
+          CryptoJSLib.lib.CipherParams.create({ ciphertext: CryptoJSLib.enc.Base64.parse(dataB64) }),
+          CryptoJSLib.enc.Utf8.parse(SEARCH_AES_KEY),
+          {
+            iv: CryptoJSLib.lib.WordArray.create([0, 0, 0, 0], 16),
+            mode: CryptoJSLib.mode.CBC,
+            padding: CryptoJSLib.pad.Pkcs7,
+          }
+        );
+        const txt = res.toString(CryptoJSLib.enc.Utf8);
+        return txt && txt.trim() ? txt : null;
+      }
+      if (!nodeCrypto || !nodeCrypto.createDecipheriv) return null;
+      const key = Buffer.from(SEARCH_AES_KEY, "utf8");
+      const dec = nodeCrypto.createDecipheriv("aes-256-cbc", key, SEARCH_AES_IV);
       dec.setAutoPadding(false);
       let out = Buffer.concat([dec.update(Buffer.from(dataB64, "base64")), dec.final()]);
       // PKCS7 padding elle
@@ -532,14 +567,29 @@ function decryptSecureBlob(blobJson, passphrase) {
   try {
     const blob = typeof blobJson === "string" ? JSON.parse(htmlUnescape(blobJson)) : blobJson;
     if (!blob || !blob.ciphertext || !blob.iv || !blob.salt) return null;
+    const isHexCt = /^[0-9a-fA-F]+$/.test(blob.ciphertext);
+    if (CryptoJSLib) {
+      const salt = CryptoJSLib.enc.Hex.parse(blob.salt);
+      const iv = CryptoJSLib.enc.Hex.parse(blob.iv);
+      const ct = isHexCt
+        ? CryptoJSLib.enc.Hex.parse(blob.ciphertext)
+        : CryptoJSLib.enc.Base64.parse(blob.ciphertext);
+      const key = CryptoJSLib.PBKDF2(passphrase, salt, {
+        keySize: 8, iterations: 999, hasher: CryptoJSLib.algo.SHA512,
+      });
+      const res = CryptoJSLib.AES.decrypt(
+        CryptoJSLib.lib.CipherParams.create({ ciphertext: ct }), key,
+        { iv, mode: CryptoJSLib.mode.CBC, padding: CryptoJSLib.pad.Pkcs7 }
+      );
+      return res.toString(CryptoJSLib.enc.Utf8) || null;
+    }
+    if (!nodeCrypto || !nodeCrypto.pbkdf2Sync || !nodeCrypto.createDecipheriv) return null;
     const salt = Buffer.from(blob.salt, "hex");
     const iv = Buffer.from(blob.iv, "hex");
-    const key = crypto.pbkdf2Sync(passphrase, salt, 999, 32, "sha512");
+    const key = nodeCrypto.pbkdf2Sync(passphrase, salt, 999, 32, "sha512");
     // ciphertext hex ya da base64 gelebilir
-    let ct = /^[0-9a-fA-F]+$/.test(blob.ciphertext)
-      ? Buffer.from(blob.ciphertext, "hex")
-      : Buffer.from(blob.ciphertext, "base64");
-    const dec = crypto.createDecipheriv("aes-256-cbc", key, iv);
+    const ct = isHexCt ? Buffer.from(blob.ciphertext, "hex") : Buffer.from(blob.ciphertext, "base64");
+    const dec = nodeCrypto.createDecipheriv("aes-256-cbc", key, iv);
     return Buffer.concat([dec.update(ct), dec.final()]).toString("utf8");
   } catch { return null; }
 }
