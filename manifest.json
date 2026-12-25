@@ -1,0 +1,29 @@
+{
+  "name": "lama-tv",
+  "version": "1.0.0",
+  "description": "Lama TV — Türkçe film/dizi scraper paketi (self-contained)",
+  "resources": [
+    "stream",
+    "subtitles"
+  ],
+  "types": [
+    "movie",
+    "series",
+    "tv"
+  ],
+  "scrapers": [
+    {
+      "id": "roger",
+      "name": "Roger",
+      "description": "Film • Dizi",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/roger.js",
+      "enabled": true
+    }
+  ]
+}
