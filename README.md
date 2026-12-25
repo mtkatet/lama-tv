@@ -7,13 +7,25 @@ Kaynak siteler her provider'ın kendi `*_DOMAIN` sabitindedir.
 ## İçerik
 
 ```
-manifest.json          → Nuvio modül manifestosu (6 scraper)
-providers/lama.js      → ANA SCRAPER: 5 backend'i paralel koşturur, birleştirir (izlelan mantığı)
-providers/roger.js     → roketdizi.life  (Türkçe dublaj/altyazı, HLS)
-providers/newgate.js   → st.111477.xyz   (MKV/MP4 direct link aggregator)
-providers/urouge.js    → lmscript.xyz    (HLS, kalite seçimi)
-providers/hancock.js   → movenerds.space (HLS + çok dilli altyazı)
-providers/marco.js     → bikiniflix.xyz  (HLS + captions)
+manifest.json            → Nuvio modül manifestosu (16 scraper: 1 aggregate + 15 tekli)
+providers/lama.js        → ANA SCRAPER: 15 backend'i paralel koşturur, birleştirir (izlelan mantığı)
+
+Backend'ler (izlelan manifest sırasıyla):
+  imu.js       → ha.vixolity.com    (IMDB-bazlı HLS)
+  kalgara.js   → dizibal.icu        (pilavyer player, TR altyazı)
+  sengoku.js   → diziizle3.biz      (pilavyer player, TR altyazı)
+  vista.js     → dizipalorj5.live   (site içi arama + embed, TR altyazı)
+  clover.js    → japierdolevid.com  (AES imzalı player, çoklu altyazı)
+  roger.js     → roketdizi.life     (Türkçe dublaj/altyazı, HLS)
+  teach.js     → ddizibox.live      (pilavyer player, TR altyazı)
+  rayleigh.js  → vixsrc.to          (token'lı playlist HLS)
+  hancock.js   → movenerds.space    (HLS + çok dilli altyazı)
+  ace.js       → arc018.stream      (kaembed HLS + altyazı)
+  marco.js     → bikiniflix.xyz     (HLS + captions)
+  urouge.js    → lmscript.xyz       (HLS, kalite seçimi)
+  loki.js      → imovies.st         (4K prime + citadel HLS)
+  perona.js    → q.vidgold.vip      (çoklu kaynak + 291 senkronlu altyazı)
+  newgate.js   → st.111477.xyz      (MKV/MP4 direct link aggregator)
 ```
 
 Hepsi `getStreams(tmdbId, mediaType, season, episode)` export eder ve
@@ -21,16 +33,17 @@ QuickJS/Nuvio ortamında çalışır (Node `crypto`/`child_process` gerektirmez)
 
 ## Lama TV (aggregate) — izlelan ile birebir çalışma şekli
 
-`lama.js` tek scraper olarak davranır ama içinde 5 backend'i **paralel**
-çalıştırır ve sonuçları tek listede döndürür:
+`lama.js` tek scraper olarak davranır ama içinde 15 backend'i **paralel**
+çalıştırır ve sonuçları **izlelan manifest sırasıyla** tek listede döndürür:
 
-- Sıra: Roger → Hancock → Marco → Urouge → Newgate
+- Sıra: Imu → Kalgara → Sengoku → Vista → Clover → Roger → Teach →
+  Rayleigh → Hancock → Ace → Marco → Urouge → Loki → Perona → Newgate
 - Bir backend boş dönerse veya hata verirse diğerleri yine listeye girer
   ("çalışmazsa diğer alternatif" — akış listesinde sıradaki kaynak seçilir)
 - Aynı URL'ler dedupe edilir; her stream hangi backend'den geldiğini
   adında taşır (örn. `Hancock [1]`)
 
-Manifest'te `lama` enabled, 5 tekli scraper `enabled:false` (yedek/opsiyonel).
+Manifest'te `lama` enabled, 15 tekli scraper `enabled:false` (yedek/opsiyonel).
 İstersen uygulama ayarlarından tekli provider'ları ayrıca açabilirsin —
 ama lama ile birlikte açmak aynı stream'i iki kez listeler.
 
@@ -38,7 +51,7 @@ ama lama ile birlikte açmak aynı stream'i iki kez listeler.
 
 | Eski (izlelan) | Yeni |
 |---|---|
-| `cdn.izlelan.com/domains.json` (domain çözümü) | `PROVIDER_DOMAIN` sabiti + opsiyonel `CUSTOM_DOMAINS_URL` |
+| `cdn.izlelan.com/domains.json` (domain çözümü) | aynı endpoint'ten okunur, ulaşılamazsa sabit fallback |
 | `cdn.izlelan.com/availability/*` (index) | kaldırıldı |
 | `cdn.izlelan.com/altyazi/*` (AI altyazı) | kaldırıldı |
 | `poster.izlelan.com/api/report` (telemetri) | kaldırıldı |

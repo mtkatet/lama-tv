@@ -1,7 +1,7 @@
 {
   "name": "lama-tv",
-  "version": "1.2.0",
-  "description": "Lama TV â€” TÃ¼rkÃ§e film/dizi scraper paketi (self-contained)",
+  "version": "1.3.0",
+  "description": "Lama TV — Türkçe film/dizi scraper paketi (izlelan ile birebir, self-contained)",
   "resources": [
     "stream",
     "subtitles"
@@ -26,9 +26,74 @@
       "enabled": true
     },
     {
+      "id": "imu",
+      "name": "Imu",
+      "description": "Film • Dizi (HLS) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/imu.js",
+      "enabled": false
+    },
+    {
+      "id": "kalgara",
+      "name": "Kalgara",
+      "description": "Dizi ağırlıklı (HLS + TR altyazı) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/kalgara.js",
+      "enabled": false
+    },
+    {
+      "id": "sengoku",
+      "name": "Sengoku",
+      "description": "Dizi ağırlıklı (HLS + TR altyazı) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/sengoku.js",
+      "enabled": false
+    },
+    {
+      "id": "vista",
+      "name": "Vista",
+      "description": "Film • Dizi (HLS + TR altyazı) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vista.js",
+      "enabled": false
+    },
+    {
+      "id": "clover",
+      "name": "Clover",
+      "description": "Film • Dizi (HLS + çoklu altyazı) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/clover.js",
+      "enabled": false
+    },
+    {
       "id": "roger",
       "name": "Roger",
-      "description": "Film • Dizi (tekli, opsiyonel)",
+      "description": "Film • Dizi (RoketDizi) (tekli, opsiyonel)",
       "version": "1.0.0",
       "author": "akn",
       "supportedTypes": [
@@ -39,29 +104,29 @@
       "enabled": false
     },
     {
-      "id": "newgate",
-      "name": "Newgate",
-      "description": "Film • Dizi (MKV/MP4) (tekli, opsiyonel)",
+      "id": "teach",
+      "name": "Teach",
+      "description": "Dizi ağırlıklı (HLS + TR altyazı) (tekli, opsiyonel)",
       "version": "1.0.0",
       "author": "akn",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/newgate.js",
+      "filename": "providers/teach.js",
       "enabled": false
     },
     {
-      "id": "urouge",
-      "name": "Urouge",
-      "description": "Film • Dizi (HLS) (tekli, opsiyonel)",
+      "id": "rayleigh",
+      "name": "Rayleigh",
+      "description": "Film • Dizi (vixsrc HLS) (tekli, opsiyonel)",
       "version": "1.0.0",
       "author": "akn",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/urouge.js",
+      "filename": "providers/rayleigh.js",
       "enabled": false
     },
     {
@@ -78,6 +143,19 @@
       "enabled": false
     },
     {
+      "id": "ace",
+      "name": "Ace",
+      "description": "Film • Dizi (HLS + altyazı) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ace.js",
+      "enabled": false
+    },
+    {
       "id": "marco",
       "name": "Marco",
       "description": "Film • Dizi (HLS + altyazı) (tekli, opsiyonel)",
@@ -88,6 +166,58 @@
         "tv"
       ],
       "filename": "providers/marco.js",
+      "enabled": false
+    },
+    {
+      "id": "urouge",
+      "name": "Urouge",
+      "description": "Film • Dizi (HLS) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/urouge.js",
+      "enabled": false
+    },
+    {
+      "id": "loki",
+      "name": "Loki",
+      "description": "Film • Dizi (4K + HLS) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/loki.js",
+      "enabled": false
+    },
+    {
+      "id": "perona",
+      "name": "Perona",
+      "description": "Film • Dizi (HLS + senkronlu altyazı) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/perona.js",
+      "enabled": false
+    },
+    {
+      "id": "newgate",
+      "name": "Newgate",
+      "description": "Film • Dizi (MKV/MP4) (tekli, opsiyonel)",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/newgate.js",
       "enabled": false
     }
   ]
