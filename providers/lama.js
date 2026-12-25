@@ -6,6 +6,21 @@
 
 "use strict";
 
+// Sonuç döndükten sonra backend'lerin yeni ağ çağrılarını anında reddeder;
+// aksi halde bekleyen fetch işleri QuickJS iş kuyruğunu meşgul edip
+// PluginRuntime'ın 20s timeout'una takılır.
+let __lamaDone = false;
+const __lamaRealFetch = typeof fetch === "function" ? fetch : null;
+if (__lamaRealFetch) {
+  const __lamaGuardFetch = function() {
+    return __lamaDone
+      ? Promise.reject(new Error("[Lama TV] tarama tamamlandı - istek iptal"))
+      : __lamaRealFetch.apply(null, arguments);
+  };
+  if (typeof globalThis !== "undefined") globalThis.fetch = __lamaGuardFetch;
+  if (typeof global !== "undefined") global.fetch = __lamaGuardFetch;
+}
+
 // ##################### BACKEND: imu #####################
 const __backend_imu = (() => {
 // =====================================================================
@@ -6529,6 +6544,7 @@ function lamaNorm(s, pname) {
 }
 
 async function lamaGetStreams(id, type, season, episode) {
+  __lamaDone = false;
   console.log("[" + LAMA_NAME + "] Tarama Başlatıldı -> TMDB: " + id +
     ", Tür: " + type + (type === "tv" ? ", S" + season + "B" + episode : ""));
   const settled = await Promise.allSettled(
@@ -6558,6 +6574,7 @@ async function lamaGetStreams(id, type, season, episode) {
   });
   console.log("[" + LAMA_NAME + "] TAMAMLANDI: " + out.length + " akış (" +
     LAMA_BACKENDS.map(([b], i) => b + "=" + (settled[i].status === "fulfilled" && Array.isArray(settled[i].value) ? settled[i].value.length : 0)).join(", ") + ")");
+  __lamaDone = true;
   return out;
 }
 

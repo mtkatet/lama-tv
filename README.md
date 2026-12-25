@@ -7,7 +7,7 @@ Kaynak siteler her provider'ın kendi `*_DOMAIN` sabitindedir.
 ## İçerik
 
 ```
-manifest.json            → Nuvio modül manifestosu (16 scraper: 1 aggregate + 15 tekli)
+manifest.json            → Nuvio modül manifestosu (50 scraper: 1 aggregate + 49 tekli)
 providers/lama.js        → ANA SCRAPER: 15 backend'i paralel koşturur, birleştirir (izlelan mantığı)
 
 Backend'ler (izlelan manifest sırasıyla):
@@ -43,9 +43,10 @@ QuickJS/Nuvio ortamında çalışır (Node `crypto`/`child_process` gerektirmez)
 - Aynı URL'ler dedupe edilir; her stream hangi backend'den geldiğini
   adında taşır (örn. `Hancock [1]`)
 
-Manifest'te `lama` enabled, 15 tekli scraper `enabled:false` (yedek/opsiyonel).
+Manifest'te `lama` + izlelan'ın 49 provider'ının tamamı enabled.
 İstersen uygulama ayarlarından tekli provider'ları ayrıca açabilirsin —
-ama lama ile birlikte açmak aynı stream'i iki kez listeler.
+Port edilen 15 tanesi temiz sürüm, diğer 34 tanesi izlelan orijinal dosyası.
+Not: lama ile birlikte aynı backend'in tekli scraper'ını açmak aynı stream'i iki kez listeler.
 
 ## Kaldırılan izlelan bağımlılıkları
 

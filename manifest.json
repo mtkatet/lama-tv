@@ -1,7 +1,7 @@
 {
   "name": "lama-tv",
-  "version": "1.3.0",
-  "description": "Lama TV — Türkçe film/dizi scraper paketi (izlelan ile birebir, self-contained)",
+  "version": "1.4.0",
+  "description": "Lama TV — Türkçe film/dizi scraper paketi (izlelan 1.14.670 ile birebir, self-contained)",
   "resources": [
     "stream",
     "subtitles"
@@ -28,197 +28,632 @@
     {
       "id": "imu",
       "name": "Imu",
-      "description": "Film • Dizi (HLS) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/imu.js",
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "joyboy",
+      "name": "JoyBoy",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/joyboy.js",
+      "enabled": true
+    },
+    {
+      "id": "enel",
+      "name": "Enel",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/enel.js",
+      "enabled": true
+    },
+    {
+      "id": "crocodile",
+      "name": "Crocodile",
+      "description": "Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/crocodile.js",
+      "enabled": true
+    },
+    {
+      "id": "xebec",
+      "name": "Xebec",
+      "description": "Film",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/xebec.js",
+      "enabled": true
+    },
+    {
+      "id": "shiki",
+      "name": "Shiki",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/shiki.js",
+      "enabled": true
+    },
+    {
+      "id": "garp",
+      "name": "Garp",
+      "description": "Film",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/garp.js",
+      "enabled": true
+    },
+    {
+      "id": "ryuma",
+      "name": "Ryuma",
+      "description": "Film",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/ryuma.js",
+      "enabled": true
+    },
+    {
+      "id": "turkdizi",
+      "name": "TurkDizi",
+      "description": "Test Aşamasında",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "series",
+        "tv"
+      ],
+      "filename": "providers/turkdizi.js",
+      "enabled": true
     },
     {
       "id": "kalgara",
       "name": "Kalgara",
-      "description": "Dizi ağırlıklı (HLS + TR altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/kalgara.js",
-      "enabled": false
+      "enabled": true
     },
     {
-      "id": "sengoku",
-      "name": "Sengoku",
-      "description": "Dizi ağırlıklı (HLS + TR altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "id": "shanks",
+      "name": "Shanks",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
+      "filename": "providers/shanks.js",
+      "enabled": true
+    },
+    {
+      "id": "bonclay",
+      "name": "BonClay",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bonclay.js",
+      "enabled": true
+    },
+    {
+      "id": "pedro",
+      "name": "Pedro",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pedro.js",
+      "enabled": true
+    },
+    {
+      "id": "sengoku",
+      "name": "Sengoku",
+      "description": "Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "tv"
+      ],
       "filename": "providers/sengoku.js",
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "katakuri",
+      "name": "Katakuri",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/katakuri.js",
+      "enabled": true
+    },
+    {
+      "id": "mihawk",
+      "name": "Mihawk",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/mihawk.js",
+      "enabled": true
+    },
+    {
+      "id": "bogard",
+      "name": "Bogard",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bogard.js",
+      "enabled": true
+    },
+    {
+      "id": "shakky",
+      "name": "Shakky",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/shakky.js",
+      "enabled": true
+    },
+    {
+      "id": "zephyr",
+      "name": "Zephyr",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/zephyr.js",
+      "enabled": true
     },
     {
       "id": "vista",
       "name": "Vista",
-      "description": "Film • Dizi (HLS + TR altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/vista.js",
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "hawkins",
+      "name": "Hawkins",
+      "description": "Film",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/hawkins.js",
+      "enabled": true
+    },
+    {
+      "id": "saul",
+      "name": "Saul",
+      "description": "Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/saul.js",
+      "enabled": true
+    },
+    {
+      "id": "noland",
+      "name": "Noland",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/noland.js",
+      "enabled": true
     },
     {
       "id": "clover",
       "name": "Clover",
-      "description": "Film • Dizi (HLS + çoklu altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/clover.js",
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "doflamingo",
+      "name": "Doflamingo",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/doflamingo.js",
+      "enabled": true
     },
     {
       "id": "roger",
       "name": "Roger",
-      "description": "Film • Dizi (RoketDizi) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/roger.js",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "teach",
       "name": "Teach",
-      "description": "Dizi ağırlıklı (HLS + TR altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/teach.js",
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "kuzan",
+      "name": "Kuzan",
+      "description": "Film",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/kuzan.js",
+      "enabled": true
+    },
+    {
+      "id": "dragon",
+      "name": "Dragon",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/dragon.js",
+      "enabled": true
+    },
+    {
+      "id": "kaido",
+      "name": "Kaido",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/kaido.js",
+      "enabled": true
+    },
+    {
+      "id": "fujitora",
+      "name": "Fujitora",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/fujitora.js",
+      "enabled": true
+    },
+    {
+      "id": "vivi",
+      "name": "Vivi",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vivi.js",
+      "enabled": true
+    },
+    {
+      "id": "lucci",
+      "name": "Lucci",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/lucci.js",
+      "enabled": true
+    },
+    {
+      "id": "lili",
+      "name": "Lili",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/lili.js",
+      "enabled": true
+    },
+    {
+      "id": "law",
+      "name": "Law",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/law.js",
+      "enabled": true
+    },
+    {
+      "id": "kuma",
+      "name": "Kuma",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/kuma.js",
+      "enabled": true
+    },
+    {
+      "id": "beckman",
+      "name": "Beckman",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/beckman.js",
+      "enabled": true
+    },
+    {
+      "id": "magellan",
+      "name": "Magellan",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/magellan.js",
+      "enabled": true
+    },
+    {
+      "id": "shiryu",
+      "name": "Shiryu",
+      "description": "Anime",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/shiryu.js",
+      "enabled": true
     },
     {
       "id": "rayleigh",
       "name": "Rayleigh",
-      "description": "Film • Dizi (vixsrc HLS) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/rayleigh.js",
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "gorosei",
+      "name": "Gorosei",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/gorosei.js",
+      "enabled": true
+    },
+    {
+      "id": "koby",
+      "name": "Koby",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/koby.js",
+      "enabled": true
     },
     {
       "id": "hancock",
       "name": "Hancock",
-      "description": "Film • Dizi (HLS + altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/hancock.js",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "ace",
       "name": "Ace",
-      "description": "Film • Dizi (HLS + altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/ace.js",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "marco",
       "name": "Marco",
-      "description": "Film • Dizi (HLS + altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/marco.js",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "urouge",
       "name": "Urouge",
-      "description": "Film • Dizi (HLS) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/urouge.js",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "loki",
       "name": "Loki",
-      "description": "Film • Dizi (4K + HLS) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/loki.js",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "perona",
       "name": "Perona",
-      "description": "Film • Dizi (HLS + senkronlu altyazı) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/perona.js",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "newgate",
       "name": "Newgate",
-      "description": "Film • Dizi (MKV/MP4) (tekli, opsiyonel)",
-      "version": "1.0.0",
-      "author": "akn",
+      "description": "Film • Dizi",
+      "version": "1.14.670",
+      "author": "izlelan",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "providers/newgate.js",
-      "enabled": false
+      "enabled": true
     }
   ]
 }
