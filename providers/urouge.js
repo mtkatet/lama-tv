@@ -5,8 +5,8 @@
 //
 //  AKIŞ:
 //   1) TMDB external_ids -> imdbId
-//   2) film : GET {BASE}/v1/movies?filters[q]={imdb}&fields=...,streams&expand=streams
-//      dizi : GET {BASE}/v1/shows?filters[q]={imdb}&fields=...,episodes.*&expand=episodes.streams
+//   2) film : GET {BASE}/v1/movies?filters%5Bq%5D={imdb}&fields=...,streams&expand=streams
+//      dizi : GET {BASE}/v1/shows?filters%5Bq%5D={imdb}&fields=...,episodes.*&expand=episodes.streams
 //      -> items[].streams {480p,720p,1080p} / items[].episodes[].streams
 //   3) En yüksek kalite URL'si döner (HLS)
 // =====================================================================
@@ -86,7 +86,7 @@ async function urougeGetStreams(id, type, season, episode) {
   const base = PROVIDER_DOMAIN.replace(/\/+$/, "");
   let best = null;
   if (isTv) {
-    const u = base + "/v1/shows?filters[q]=" + encodeURIComponent(imdb) +
+    const u = base + "/v1/shows?filters%5Bq%5D=" + encodeURIComponent(imdb) +
       "&fields=id_show,title,imdb_id,tmdb_id,episodes.season,episodes.episode,episodes.streams&expand=episodes.streams";
     const j = await fetchJson(u, headers, 9000);
     const items = j && Array.isArray(j.items) ? j.items : [];
@@ -95,7 +95,7 @@ async function urougeGetStreams(id, type, season, episode) {
     const ep = eps.find(x => Number(x.season) === Number(season || 1) && Number(x.episode) === Number(episode || 1));
     best = ep && pickBestStream(ep.streams);
   } else {
-    const u = base + "/v1/movies?filters[q]=" + encodeURIComponent(imdb) +
+    const u = base + "/v1/movies?filters%5Bq%5D=" + encodeURIComponent(imdb) +
       "&fields=id_movie,title,imdb_id,tmdb_id,streams&expand=streams";
     const j = await fetchJson(u, headers, 9000);
     const items = j && Array.isArray(j.items) ? j.items : [];

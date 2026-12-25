@@ -7,7 +7,8 @@ Kaynak siteler her provider'ın kendi `*_DOMAIN` sabitindedir.
 ## İçerik
 
 ```
-manifest.json          → Nuvio modül manifestosu (5 scraper)
+manifest.json          → Nuvio modül manifestosu (6 scraper)
+providers/lama.js      → ANA SCRAPER: 5 backend'i paralel koşturur, birleştirir (izlelan mantığı)
 providers/roger.js     → roketdizi.life  (Türkçe dublaj/altyazı, HLS)
 providers/newgate.js   → st.111477.xyz   (MKV/MP4 direct link aggregator)
 providers/urouge.js    → lmscript.xyz    (HLS, kalite seçimi)
@@ -17,6 +18,21 @@ providers/marco.js     → bikiniflix.xyz  (HLS + captions)
 
 Hepsi `getStreams(tmdbId, mediaType, season, episode)` export eder ve
 QuickJS/Nuvio ortamında çalışır (Node `crypto`/`child_process` gerektirmez).
+
+## Lama TV (aggregate) — izlelan ile birebir çalışma şekli
+
+`lama.js` tek scraper olarak davranır ama içinde 5 backend'i **paralel**
+çalıştırır ve sonuçları tek listede döndürür:
+
+- Sıra: Roger → Hancock → Marco → Urouge → Newgate
+- Bir backend boş dönerse veya hata verirse diğerleri yine listeye girer
+  ("çalışmazsa diğer alternatif" — akış listesinde sıradaki kaynak seçilir)
+- Aynı URL'ler dedupe edilir; her stream hangi backend'den geldiğini
+  adında taşır (örn. `Hancock [1]`)
+
+Manifest'te `lama` enabled, 5 tekli scraper `enabled:false` (yedek/opsiyonel).
+İstersen uygulama ayarlarından tekli provider'ları ayrıca açabilirsin —
+ama lama ile birlikte açmak aynı stream'i iki kez listeler.
 
 ## Kaldırılan izlelan bağımlılıkları
 

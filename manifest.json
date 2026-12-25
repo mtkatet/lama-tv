@@ -1,6 +1,6 @@
 {
   "name": "lama-tv",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Lama TV â€” TÃ¼rkÃ§e film/dizi scraper paketi (self-contained)",
   "resources": [
     "stream",
@@ -13,9 +13,22 @@
   ],
   "scrapers": [
     {
+      "id": "lama",
+      "name": "Lama TV",
+      "description": "Tüm kaynaklar birleşik (izlelan mantığı) — Film • Dizi",
+      "version": "1.0.0",
+      "author": "akn",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/lama.js",
+      "enabled": true
+    },
+    {
       "id": "roger",
       "name": "Roger",
-      "description": "Film • Dizi",
+      "description": "Film • Dizi (tekli, opsiyonel)",
       "version": "1.0.0",
       "author": "akn",
       "supportedTypes": [
@@ -23,12 +36,12 @@
         "tv"
       ],
       "filename": "providers/roger.js",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "newgate",
       "name": "Newgate",
-      "description": "Film • Dizi (MKV/MP4)",
+      "description": "Film • Dizi (MKV/MP4) (tekli, opsiyonel)",
       "version": "1.0.0",
       "author": "akn",
       "supportedTypes": [
@@ -36,12 +49,12 @@
         "tv"
       ],
       "filename": "providers/newgate.js",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "urouge",
       "name": "Urouge",
-      "description": "Film • Dizi (HLS)",
+      "description": "Film • Dizi (HLS) (tekli, opsiyonel)",
       "version": "1.0.0",
       "author": "akn",
       "supportedTypes": [
@@ -49,12 +62,12 @@
         "tv"
       ],
       "filename": "providers/urouge.js",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "hancock",
       "name": "Hancock",
-      "description": "Film • Dizi (HLS + altyazı)",
+      "description": "Film • Dizi (HLS + altyazı) (tekli, opsiyonel)",
       "version": "1.0.0",
       "author": "akn",
       "supportedTypes": [
@@ -62,12 +75,12 @@
         "tv"
       ],
       "filename": "providers/hancock.js",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "marco",
       "name": "Marco",
-      "description": "Film • Dizi (HLS + altyazı)",
+      "description": "Film • Dizi (HLS + altyazı) (tekli, opsiyonel)",
       "version": "1.0.0",
       "author": "akn",
       "supportedTypes": [
@@ -75,7 +88,7 @@
         "tv"
       ],
       "filename": "providers/marco.js",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
