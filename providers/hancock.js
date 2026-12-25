@@ -261,7 +261,7 @@ async function hancockGetStreams(id, type, season, episode) {
     const n = picked.length > 1 ? PROVIDER_NAME + " [" + (i + 1) + "]" : PROVIDER_NAME;
     const desc = p.qualityLabel + (p.bitrateMbps > 0 ? " • " + p.bitrateMbps.toFixed(1) + " Mbps" : "");
     return {
-      name: n, title: n, description: "Ses: 🇬🇧\n" + desc,
+      name: n, title: PROVIDER_NAME, description: "Ses: 🇬🇧\n" + desc,
       url: p.url, quality: "Ses: 🇬🇧\n" + desc,
       format: p.format, headers: p.headers, subtitles: subs,
     };

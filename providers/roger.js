@@ -1652,7 +1652,7 @@ function buildStreamResult(input) {
   if (input.details) line2 = input.details.includes(quality) ? input.details : quality + " • " + input.details;
   const description = [line1, line2].filter(Boolean).join("\n");
   const name = (input.name || "Nuvio").replace(/\s*[[(](?:4K|2K|2160p|1440p|1080p|720p|480p)[\])]/gi, "").trim() || "Nuvio";
-  const out = { name, title: name, description, url: input.url, quality: description, format };
+  const out = { name, title: name.replace(/\s*\[\d+\]\s*$/, "").trim(), description, url: input.url, quality: description, format };
   const size = input.size || input.inspection?.detectedSize || urlInfo.detectedSize;
   if (size) out.size = size;
   if (input.headers && Object.keys(input.headers).length) out.headers = input.headers;

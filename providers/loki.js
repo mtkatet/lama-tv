@@ -384,7 +384,17 @@ async function lokiGetStreams(id, type, season, episode) {
 }
 
 
-if (typeof globalThis !== "undefined") globalThis.getStreams = lokiGetStreams;
-if (typeof global !== "undefined") global.getStreams = lokiGetStreams;
-if (typeof window !== "undefined") window.getStreams = lokiGetStreams;
-if (typeof module !== "undefined" && module.exports) module.exports.getStreams = lokiGetStreams;
+const __rawGetStreams = lokiGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Loki", title: "Loki" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
+if (typeof globalThis !== "undefined") globalThis.getStreams = getStreams;
+if (typeof global !== "undefined") global.getStreams = getStreams;
+if (typeof window !== "undefined") window.getStreams = getStreams;
+if (typeof module !== "undefined" && module.exports) module.exports.getStreams = getStreams;

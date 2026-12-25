@@ -424,7 +424,17 @@ async function vistaGetStreams(id, type, season, episode) {
 }
 
 
-if (typeof globalThis !== "undefined") globalThis.getStreams = vistaGetStreams;
-if (typeof global !== "undefined") global.getStreams = vistaGetStreams;
-if (typeof window !== "undefined") window.getStreams = vistaGetStreams;
-if (typeof module !== "undefined" && module.exports) module.exports.getStreams = vistaGetStreams;
+const __rawGetStreams = vistaGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Vista", title: "Vista" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
+if (typeof globalThis !== "undefined") globalThis.getStreams = getStreams;
+if (typeof global !== "undefined") global.getStreams = getStreams;
+if (typeof window !== "undefined") window.getStreams = getStreams;
+if (typeof module !== "undefined" && module.exports) module.exports.getStreams = getStreams;

@@ -398,7 +398,17 @@ async function aceGetStreams(id, type, season, episode) {
 }
 
 
-if (typeof globalThis !== "undefined") globalThis.getStreams = aceGetStreams;
-if (typeof global !== "undefined") global.getStreams = aceGetStreams;
-if (typeof window !== "undefined") window.getStreams = aceGetStreams;
-if (typeof module !== "undefined" && module.exports) module.exports.getStreams = aceGetStreams;
+const __rawGetStreams = aceGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Ace", title: "Ace" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
+if (typeof globalThis !== "undefined") globalThis.getStreams = getStreams;
+if (typeof global !== "undefined") global.getStreams = getStreams;
+if (typeof window !== "undefined") window.getStreams = getStreams;
+if (typeof module !== "undefined" && module.exports) module.exports.getStreams = getStreams;

@@ -311,7 +311,17 @@ async function rayleighGetStreams(id, type, season, episode) {
 }
 
 
-if (typeof globalThis !== "undefined") globalThis.getStreams = rayleighGetStreams;
-if (typeof global !== "undefined") global.getStreams = rayleighGetStreams;
-if (typeof window !== "undefined") window.getStreams = rayleighGetStreams;
-if (typeof module !== "undefined" && module.exports) module.exports.getStreams = rayleighGetStreams;
+const __rawGetStreams = rayleighGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Rayleigh", title: "Rayleigh" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
+if (typeof globalThis !== "undefined") globalThis.getStreams = getStreams;
+if (typeof global !== "undefined") global.getStreams = getStreams;
+if (typeof window !== "undefined") window.getStreams = getStreams;
+if (typeof module !== "undefined" && module.exports) module.exports.getStreams = getStreams;

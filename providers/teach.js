@@ -369,7 +369,17 @@ async function sengokuGetStreams(id, t, s, e) { return pilavyerCore("Sengoku", S
 async function kalgaraGetStreams(id, t, s, e) { return pilavyerCore("Kalgara", KALGARA_DOMAIN, id, t, s, e); }
 
 
-if (typeof globalThis !== "undefined") globalThis.getStreams = teachGetStreams;
-if (typeof global !== "undefined") global.getStreams = teachGetStreams;
-if (typeof window !== "undefined") window.getStreams = teachGetStreams;
-if (typeof module !== "undefined" && module.exports) module.exports.getStreams = teachGetStreams;
+const __rawGetStreams = teachGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Teach", title: "Teach" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
+if (typeof globalThis !== "undefined") globalThis.getStreams = getStreams;
+if (typeof global !== "undefined") global.getStreams = getStreams;
+if (typeof window !== "undefined") window.getStreams = getStreams;
+if (typeof module !== "undefined" && module.exports) module.exports.getStreams = getStreams;

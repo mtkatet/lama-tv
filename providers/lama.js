@@ -306,6 +306,16 @@ async function imuGetStreams(id, type, season, episode) {
 }
 
 
+const __rawGetStreams = imuGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Imu", title: "Imu" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return imuGetStreams;
 })();
@@ -683,6 +693,16 @@ async function sengokuGetStreams(id, t, s, e) { return pilavyerCore("Sengoku", S
 async function kalgaraGetStreams(id, t, s, e) { return pilavyerCore("Kalgara", KALGARA_DOMAIN, id, t, s, e); }
 
 
+const __rawGetStreams = kalgaraGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Kalgara", title: "Kalgara" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return kalgaraGetStreams;
 })();
@@ -1060,6 +1080,16 @@ async function sengokuGetStreams(id, t, s, e) { return pilavyerCore("Sengoku", S
 async function kalgaraGetStreams(id, t, s, e) { return pilavyerCore("Kalgara", KALGARA_DOMAIN, id, t, s, e); }
 
 
+const __rawGetStreams = sengokuGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Sengoku", title: "Sengoku" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return sengokuGetStreams;
 })();
@@ -1492,6 +1522,16 @@ async function vistaGetStreams(id, type, season, episode) {
 }
 
 
+const __rawGetStreams = vistaGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Vista", title: "Vista" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return vistaGetStreams;
 })();
@@ -1942,6 +1982,16 @@ async function cloverGetStreams(id, type, season, episode) {
 }
 
 
+const __rawGetStreams = cloverGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Clover", title: "Clover" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return cloverGetStreams;
 })();
@@ -3602,7 +3652,7 @@ function buildStreamResult(input) {
   if (input.details) line2 = input.details.includes(quality) ? input.details : quality + " • " + input.details;
   const description = [line1, line2].filter(Boolean).join("\n");
   const name = (input.name || "Nuvio").replace(/\s*[[(](?:4K|2K|2160p|1440p|1080p|720p|480p)[\])]/gi, "").trim() || "Nuvio";
-  const out = { name, title: name, description, url: input.url, quality: description, format };
+  const out = { name, title: name.replace(/\s*\[\d+\]\s*$/, "").trim(), description, url: input.url, quality: description, format };
   const size = input.size || input.inspection?.detectedSize || urlInfo.detectedSize;
   if (size) out.size = size;
   if (input.headers && Object.keys(input.headers).length) out.headers = input.headers;
@@ -4096,6 +4146,16 @@ async function sengokuGetStreams(id, t, s, e) { return pilavyerCore("Sengoku", S
 async function kalgaraGetStreams(id, t, s, e) { return pilavyerCore("Kalgara", KALGARA_DOMAIN, id, t, s, e); }
 
 
+const __rawGetStreams = teachGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Teach", title: "Teach" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return teachGetStreams;
 })();
@@ -4415,6 +4475,16 @@ async function rayleighGetStreams(id, type, season, episode) {
 }
 
 
+const __rawGetStreams = rayleighGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Rayleigh", title: "Rayleigh" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return rayleighGetStreams;
 })();
@@ -4684,7 +4754,7 @@ async function hancockGetStreams(id, type, season, episode) {
     const n = picked.length > 1 ? PROVIDER_NAME + " [" + (i + 1) + "]" : PROVIDER_NAME;
     const desc = p.qualityLabel + (p.bitrateMbps > 0 ? " • " + p.bitrateMbps.toFixed(1) + " Mbps" : "");
     return {
-      name: n, title: n, description: "Ses: 🇬🇧\n" + desc,
+      name: n, title: PROVIDER_NAME, description: "Ses: 🇬🇧\n" + desc,
       url: p.url, quality: "Ses: 🇬🇧\n" + desc,
       format: p.format, headers: p.headers, subtitles: subs,
     };
@@ -5099,6 +5169,16 @@ async function aceGetStreams(id, type, season, episode) {
 }
 
 
+const __rawGetStreams = aceGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Ace", title: "Ace" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return aceGetStreams;
 })();
@@ -5818,6 +5898,16 @@ async function lokiGetStreams(id, type, season, episode) {
 }
 
 
+const __rawGetStreams = lokiGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Loki", title: "Loki" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return lokiGetStreams;
 })();
@@ -6230,6 +6320,16 @@ async function peronaGetStreams(id, type, season, episode) {
 }
 
 
+const __rawGetStreams = peronaGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Perona", title: "Perona" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
 
   return peronaGetStreams;
 })();
@@ -6411,18 +6511,39 @@ const LAMA_BACKENDS = [
   ["newgate", __backend_newgate],
 ];
 
+const LAMA_BACKEND_TIMEOUT = 10000;
+
+function lamaNorm(s, pname) {
+  if (!s || typeof s !== "object") return s;
+  const backend = String(s.name || s.title || pname).replace(/s*[d+]s*$/, "").trim() || pname;
+  const o = {
+    ...s,
+    provider: s.provider || pname,
+    name: s.name || backend,
+    title: "Lama TV",
+    server: "Lama TV",
+    subServer: backend,
+  };
+  if (!o.type && o.format) o.type = o.format;
+  return o;
+}
+
 async function lamaGetStreams(id, type, season, episode) {
   console.log("[" + LAMA_NAME + "] Tarama Başlatıldı -> TMDB: " + id +
     ", Tür: " + type + (type === "tv" ? ", S" + season + "B" + episode : ""));
   const settled = await Promise.allSettled(
-    LAMA_BACKENDS.map(([, fn]) => Promise.resolve().then(() => fn(id, type, season, episode)))
+    LAMA_BACKENDS.map(([, fn]) => Promise.race([
+      Promise.resolve().then(() => fn(id, type, season, episode)),
+      new Promise(res => setTimeout(() => res("__timeout__"), LAMA_BACKEND_TIMEOUT)),
+    ]))
   );
   const seen = new Set();
   const out = [];
   settled.forEach((r, i) => {
     const bid = LAMA_BACKENDS[i][0];
+    const pname = bid[0].toUpperCase() + bid.slice(1);
     if (r.status !== "fulfilled" || !Array.isArray(r.value)) {
-      console.warn("[" + LAMA_NAME + "] " + bid + " hata verdi: " + (r.reason && r.reason.message || r.status));
+      console.warn("[" + LAMA_NAME + "] " + bid + (r.value === "__timeout__" ? " zaman aşımına uğradı" : " hata verdi: " + (r.reason && r.reason.message || r.status)));
       return;
     }
     let n = 0;
@@ -6430,7 +6551,7 @@ async function lamaGetStreams(id, type, season, episode) {
       const u = String(s && s.url || "").trim();
       if (!u || seen.has(u)) continue;
       seen.add(u);
-      out.push(s);
+      out.push(lamaNorm(s, pname));
       n++;
     }
     if (n === 0) console.warn("[" + LAMA_NAME + "] " + bid + " boş döndü -> alternatife geçiliyor.");
@@ -6440,7 +6561,17 @@ async function lamaGetStreams(id, type, season, episode) {
   return out;
 }
 
-if (typeof globalThis !== "undefined") globalThis.getStreams = lamaGetStreams;
-if (typeof global !== "undefined") global.getStreams = lamaGetStreams;
-if (typeof window !== "undefined") window.getStreams = lamaGetStreams;
-if (typeof module !== "undefined" && module.exports) module.exports.getStreams = lamaGetStreams;
+const __rawGetStreams = lamaGetStreams;
+async function getStreams(id, type, season, episode) {
+  const arr = await __rawGetStreams(id, type, season, episode);
+  return (Array.isArray(arr) ? arr : []).map(s => {
+    if (!s || typeof s !== "object") return s;
+    const o = { ...s, provider: s.provider || "Lama TV", title: "Lama TV" };
+    if (!o.type && o.format) o.type = o.format;
+    return o;
+  });
+}
+if (typeof globalThis !== "undefined") globalThis.getStreams = getStreams;
+if (typeof global !== "undefined") global.getStreams = getStreams;
+if (typeof window !== "undefined") window.getStreams = getStreams;
+if (typeof module !== "undefined" && module.exports) module.exports.getStreams = getStreams;
